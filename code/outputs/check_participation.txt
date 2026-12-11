@@ -1,0 +1,2 @@
+python3 check_participation.py
+all-player extension: weights, signs, values, and pair exit margins PASS

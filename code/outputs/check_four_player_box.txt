@@ -1,0 +1,9 @@
+python3 check_four_player_box.py
+degree census: [(0, 1), (5, -1), (6, -1), (7, 1), (9, -1), (10, -1), (11, 1), (13, 1), (14, 1)]
+port odds bounds: 196150/243729 99320/78821 Jacobian row-sum bound: 7775/8046
+stationarity: full margin 323/450 triple odds bound 5151/1460051
+rational interior witness: alternating hazards 1/2, exact one-shot gains zero
+projection/trapping arithmetic: epsilon,J<=1e-25, exact constants PASS
+stationary center upper bound: exact regret 78473056873881697415039093730703849/25000000000000000000000000000000000000 < .003139
+whole-box stationary upper witness: 116696665099753814938429378489603/39062500000000000000000000000000000 < .002987435
+PASS

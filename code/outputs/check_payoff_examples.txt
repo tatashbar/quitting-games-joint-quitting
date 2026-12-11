@@ -1,0 +1,6 @@
+python3 check_payoff_examples.py
+Physical singleton test: J=0, target (0, -1)
+Three-player order certificate: 1554951/250000000 > 27/5000 so J > 1/1000
+Four-player order relaxation passes: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), 0]
+Four-player hierarchy: 141179979/350000000 > 3017/10000 so J > 1/100000000
+All exact ordering and payoff certificate checks passed.

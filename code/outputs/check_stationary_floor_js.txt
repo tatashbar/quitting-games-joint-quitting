@@ -1,0 +1,4 @@
+node check_stationary_floor.js
+{ nodes: 1000000, depth: 68, small: 24, reject: 499953 }
+{ nodes: 2000000, depth: 80, small: 24, reject: 999953 }
+{ nodes: 2302737, depth: 82, small: 24, reject: 1151345 }

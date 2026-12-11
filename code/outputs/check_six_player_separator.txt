@@ -1,0 +1,2 @@
+python3 check_six_player_separator.py
+Exact {g,h} separator: center margin = 339/20800

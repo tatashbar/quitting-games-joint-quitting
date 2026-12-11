@@ -1,0 +1,66 @@
+python3 check_independently.py
+== Four-player box of the joint-play results (players A,B,C,D = 0,1,2,3)
+centre table and witness table lie in the box: yes (Never -1 lies in [-1.01,-0.99])
+stored centre table (eager cross joins 1/200, as in the paper) vs the all-midpoint variant: 4 entries differ: [('1/200', '11/2000')] at (mask, player) [(5, 2), (6, 1), (9, 0), (10, 3)]
+witness table equals the appendix rule (outsiders low, own quits high, C reversed): True
+box invariant under the cyclic relabeling A->C->B->D->A: True
+period-two calendar (A,B mix 1/2, then C,D mix 1/2) on the stored centre table: max regret over all dates and Never = 0; values at the A,B date ['1/400', '1/400', '-599/200', '-599/200']; J = 1/3
+period-two calendar (A,B mix 1/2, then C,D mix 1/2) on the all-midpoint variant: max regret over all dates and Never = 0; values at the A,B date ['1/400', '1/400', '-599/200', '-599/200']; J = 1/3
+stationary witness: max regret = 116696665099753814938429378489603/39062500000000000000000000000000000 = 0.0029874346265536976624 (per player: ['0.002987434403', '0.002987434626', '0.002987433539', '0.002987434618'] )
+stationary profile at the centre table used by check_four_player_box.py: max regret = 78473056873881697415039093730703849/25000000000000000000000000000000000000 = 0.003138922274
+principal minors of the centre singleton matrix: {'within': ['-9'], 'cross': ['-1'], 'triple': ['6'], 'full': ['45']}
+complementarity solutions for offset (1,1,1,1): [((), 1), ((0, 2), -1), ((0, 3), -1), ((1, 2), -1), ((1, 3), -1), ((0, 1, 2), 1), ((0, 1, 3), 1), ((0, 2, 3), 1), ((1, 2, 3), 1)] index sum 1
+zero-eager-join cycle (reverse eager order, survival (3-sqrt5)/2): exact equilibrium: True ; player A values in its four roles = 0, 0, p(3-s-s^3)/(1-s^4), -p: True ; J = (0 + 0*sqrt5)
+same calendar with eager joins 1/1000 and own designated joins 0.005: max regret = (-1/2000 + 1/2000*sqrt5) (about 0.000618034) <= 1/1000: True
+rotating pairs n= 4: solved pair payoffs 15.600001178211112 15.600001178211112 in [15.59,15.61]: True; max regret over all players, dates and Never = 0; J = 0.586634
+rotating pairs n= 5: solved pair payoffs 15.599998284532878 15.600001424612925 in [15.59,15.61]: True; max regret over all players, dates and Never = 0; J = 0.570574
+rotating pairs n= 6: solved pair payoffs 15.599999141842247 15.600001950443861 in [15.59,15.61]: True; max regret over all players, dates and Never = 0; J = 0.582881
+rotating pairs n= 7: solved pair payoffs 15.600000550025412 15.600000749855210 in [15.59,15.61]: True; max regret over all players, dates and Never = 0; J = 0.583662
+rotating pairs n= 8: solved pair payoffs 15.599998368244547 15.600001206908393 in [15.59,15.61]: True; max regret over all players, dates and Never = 0; J = 0.583716
+rotating pairs n= 9: solved pair payoffs 15.600001532237606 15.599998911680329 in [15.59,15.61]: True; max regret over all players, dates and Never = 0; J = 0.583719
+rotating pairs n=10: solved pair payoffs 15.599999324830957 15.599998933874021 in [15.59,15.61]: True; max regret over all players, dates and Never = 0; J = 0.583719
+rotating pairs n=11: solved pair payoffs 15.599997720736207 15.600002030993474 in [15.59,15.61]: True; max regret over all players, dates and Never = 0; J = 0.583719
+arithmetic of the proofs (local cap, eager-margin variant, small-hazard region, rotating drift): 18 inequalities, all hold: True
+
+== Four-player payoff-test box
+stored centre table equals the table in the text: True
+same table as the joint-play centre? no: 56 of 64 entries differ
+period-two calendar (pairs mix 2/3): max regret over all dates and Never = 0 ; values ['0', '0', '-2', '-2'] ['-2', '-2', '0', '0'] ; J = 1/2
+payoff test over the whole box: eps >= 793/4000 - 48961/4000 J; at regret 0.01, J >= 753/48961 = 0.015379 > 0.015
+n=3 stationary hazards 1/2: max regret 0, value -1/400, J 0.5714; Jacobian equals the displayed formula and is nonsingular: True
+n=4 stationary hazards 1/2: max regret 0, value -1/160, J 0.7333; Jacobian equals the displayed formula and is nonsingular: True
+n=5 stationary hazards 1/2: max regret 0, value -13/1600, J 0.8387; Jacobian equals the displayed formula and is nonsingular: True
+n=6 stationary hazards 1/2: max regret 0, value -29/3200, J 0.9047; Jacobian equals the displayed formula and is nonsingular: True
+n=7 stationary hazards 1/2: max regret 0, value -61/6400, J 0.9448; Jacobian equals the displayed formula and is nonsingular: True
+n=8 stationary hazards 1/2: max regret 0, value -5/512, J 0.9686; Jacobian equals the displayed formula and is nonsingular: True
+n-player family: (1/3 - 0.012 - 0.01)/(4/3) > 0.23: True
+
+== Payoff examples
+two players (player 1 quits at once, player 2 never): table as in the text: True ; max regret 0 ; target ['0', '-1'] ; J = 0
+three players: v = Ma = ['21/50', '11/25', '0'] ; table as in the text: True ; joint quit of 1,2 at date 1 has max regret 0 ; |M^-1| row sums ['42', '22', '16/5'] ; floor 0.1 a1 a2 = 1554951/250000000 > 27/5000
+four players: v = ['3/7', '3/7', '-4/7', '5/7'] ; table as in the text: True ; joint quit of 1,3 has max regret 0 ; order moments ['0', '0', '0', '0'] ; |v_j| > Bh: True ; bounds 0.403371 > .4 > 3017/10000 and 0.000004060
+
+== Six-player table (players 0,1,2,g,h,z = 0..5)
+stored table (384 entries) equals the table defined in the text at d = 1e-75: True
+  value at the start of gate : 0 3/40000 229961/520000 1/200 1/200 2777/104
+  value at the start of 0-atom : 0 3/10000 229961/130000 -299/100 101/100 125/26
+  value at the start of 2-interval : 0 230078/160039 0 1 1 149549/14549
+  value at the start of 1-interval : 230078/250039 0 0 27738591154/57499218479 27753801154/57499218479 4705039/250039
+  value at the start of 0-interval : 0 0 230078/520039 42013783/9199129883 46693783/9199129883 13885039/520039
+reference cycle at d = 0: z value 2777/104 > 26; probability of terminal coalition exactly {g,h} = 27/104 > 1/4; all joint mass J = 27/104 ; player 0's Quit at the gate = -3/4000000000
+  intervals cut into m= 1 dates (period   5): honest payoff unchanged; max regret over all players, starting dates, stop dates and Never = 0.000047921; initial = 0.000011980
+  intervals cut into m= 2 dates (period   8): honest payoff unchanged; max regret over all players, starting dates, stop dates and Never = 0.000023960; initial = 0.000005990
+  intervals cut into m= 4 dates (period  14): honest payoff unchanged; max regret over all players, starting dates, stop dates and Never = 0.000011980; initial = 0.000002995
+  intervals cut into m= 8 dates (period  26): honest payoff unchanged; max regret over all players, starting dates, stop dates and Never = 0.000005990; initial = 0.000001497
+  intervals cut into m=16 dates (period  50): honest payoff unchanged; max regret over all players, starting dates, stop dates and Never = 0.000002995; initial = 0.000000748
+  auxiliary singleton cycle g, z, h at d = 1e-75, m= 1: J = 0, max regret = 0.006666666, aux values ['0', '0', '2']
+  auxiliary singleton cycle g, z, h at d = 1e-75, m= 2: J = 0, max regret = 0.003333333, aux values ['0', '0', '2']
+  auxiliary singleton cycle g, z, h at d = 1e-75, m= 4: J = 0, max regret = 0.001666666, aux values ['0', '0', '2']
+  auxiliary singleton cycle g, z, h at d = 1e-75, m= 8: J = 0, max regret = 0.000833333, aux values ['0', '0', '2']
+  auxiliary singleton cycle g, z, h at d = 1e-75, m=16: J = 0, max regret = 0.000416666, aux values ['0', '0', '2']
+separator L = v_z + 3 v_h/4: max outside {g,h} = 9/4 at masks [8, 32] ; L({g,h}) = 40003/400 ; L(target) = 277739/10400 ; margin 339/20800 ; h1(e_z) = 3 , h2(e_z) = 100 ; (26-3.01)/97 > .237: True
+residuals vanish at the reference root: True ; determinant 857149543273400/241462701550719 = 3.549821723 ; Kg-Ag = 7.32928 , Kh-Ah = 0.54524 ; reduced 2x2 determinant 5.128350 ; fixed-point slope 0.30780
+payoff bounds listed at the start of the nonexistence proof hold on the whole ball (534 checks): True
+arithmetic of the nonexistence proof and of the radius appendix: 21 inequalities, all hold: True
+
+PASS
