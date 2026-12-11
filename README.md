@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 11 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25080673 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25080674 .
+
 Series. This paper is Part 9 of a series on undiscounted quitting games. Part 1:
 [A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games](https://github.com/tatashbar/quitting-games-nonexistence-certificate),
 doi:10.5281/zenodo.25037246. Part 2:
